@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Mebli</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+        <body>
+            <div class="container">
+                <h2>Wycena mebli na wymiar</h2>
+                <p class="subtitle">Wybierz materiały i wpisz dane</p>
+                
+                <form onsubmit="return false;">
+                    <label>Rodzaj płyty:</label>
+                    <select id="rodzaj_plyty">
+                       {% for klucz, plyta in cennik.items() %}
+                        <option value="{{ klucz }}">
+                            {{ plyta.nazwa }} ({{ "%.2f"|format(plyta.cena_arkusza) }} zł/arkusz)
+                        </option>
+
+                        {% endfor %} 
+                    </select>
+
+                    <label>Metraż płyt (m²):</label>
+                    <input type="number" step="0.1" id="metraz" value="0">
+                    
+                    <label>Liczba okuć (szt.):</label>
+                    <input type="number" id="okucia" value="0">
+                    
+                    <label>Roboczogodziny (h):</label>
+                    <input type="number" step="0.5" id="godziny" value="0">
+                </form>
+                
+                <div class="wynik">
+                    <strong>Cena dla klienta: <span id="cena_koncowa">0.00</span> zł</strong>
+                    <div class="detale" id="podglad_detali">
+                        Arkusze: 0 szt. | Okucia: 0 zł | Robocizna: 0 zł
+                    </div>
+                </div>
+            </div>
+         <script>
+         const cennikMeblowy = {{ cennik | tojson }};
+         </script>
+         <script src="/static/js/script.js"></script>    
+        </body>
+    </html>
+
+
+

@@ -1,0 +1,18 @@
+{
+    "egger_halifax": {
+        "nazwa": "Egger Dąb Halifax",
+        "cena_arkusza": 340
+    },
+        "laminat": {
+        "nazwa": "Płyta Laminowana standard",
+        "cena_arkusza": 250
+    },
+    "mdf_lakier": {
+        "nazwa": "MDF Lakierowany Mat",
+        "cena_arkusza": 650
+    },
+    "fornir": {
+        "nazwa": "Płyta Fornirowana dąb",
+        "cena_arkusza": 890
+    }
+}
