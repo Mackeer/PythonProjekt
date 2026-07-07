@@ -1,50 +1,94 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
+    <!-- Kodowanie znaków (umożliwia poprawne wyświetlanie polskich liter) -->
     <meta charset="UTF-8">
+
+    <!-- Tytuł wyświetlany na karcie przeglądarki -->
     <title>Kalkulator Mebli</title>
 
+    <!-- Dołączenie arkusza stylów CSS -->
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-        <body>
-            <div class="container">
-                <h2>Wycena mebli na wymiar</h2>
-                <p class="subtitle">Wybierz materiały i wpisz dane</p>
-                
-                <form onsubmit="return false;">
-                    <label>Rodzaj płyty:</label>
-                    <select id="rodzaj_plyty">
-                       {% for klucz, plyta in cennik.items() %}
-                        <option value="{{ klucz }}">
-                            {{ plyta.nazwa }} ({{ "%.2f"|format(plyta.cena_arkusza) }} zł/arkusz)
-                        </option>
 
-                        {% endfor %} 
-                    </select>
+<body>
 
-                    <label>Metraż płyt (m²):</label>
-                    <input type="number" step="0.1" id="metraz" value="0">
-                    
-                    <label>Liczba okuć (szt.):</label>
-                    <input type="number" id="okucia" value="0">
-                    
-                    <label>Roboczogodziny (h):</label>
-                    <input type="number" step="0.5" id="godziny" value="0">
-                </form>
-                
-                <div class="wynik">
-                    <strong>Cena dla klienta: <span id="cena_koncowa">0.00</span> zł</strong>
-                    <div class="detale" id="podglad_detali">
-                        Arkusze: 0 szt. | Okucia: 0 zł | Robocizna: 0 zł
-                    </div>
-                </div>
+    <!-- Główny kontener aplikacji -->
+    <div class="container">
+
+        <!-- Nagłówek strony -->
+        <h2>Wycena mebli na wymiar</h2>
+        <p class="subtitle">Wybierz materiały i wpisz dane</p>
+
+        <!-- Formularz kalkulatora -->
+        <!-- onsubmit="return false;" zapobiega przeładowaniu strony -->
+        <form onsubmit="return false;">
+
+            <!-- Lista materiałów -->
+            <label>Rodzaj płyty:</label>
+
+            <select id="rodzaj_plyty">
+
+                <!--
+                    Pętla Jinja2.
+                    Tworzy kolejne <option> na podstawie danych
+                    przekazanych z app.py.
+                -->
+                {% for klucz, plyta in cennik.items() %}
+
+                <option value="{{ klucz }}">
+                    {{ plyta.nazwa }}
+                    ({{ "%.2f"|format(plyta.cena_arkusza) }} zł/arkusz)
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Dane wprowadzane przez użytkownika -->
+
+            <label>Metraż płyt (m²):</label>
+            <input type="number" step="0.1" id="metraz" value="0">
+
+            <label>Liczba okuć (szt.):</label>
+            <input type="number" id="okucia" value="0">
+
+            <label>Roboczogodziny (h):</label>
+            <input type="number" step="0.5" id="godziny" value="0">
+
+        </form>
+
+        <!-- Pole z wynikiem wyceny -->
+        <div class="wynik">
+
+            <strong>
+                Cena dla klienta:
+                <span id="cena_koncowa">0.00</span> zł
+            </strong>
+
+            <!-- Szczegóły wyliczeń uzupełniane przez JavaScript -->
+            <div class="detale" id="podglad_detali">
+                Arkusze: 0 szt. | Okucia: 0 zł | Robocizna: 0 zł
             </div>
-         <script>
-         const cennikMeblowy = {{ cennik | tojson }};
-         </script>
-         <script src="/static/js/script.js"></script>    
-        </body>
-    </html>
 
+        </div>
 
+    </div>
 
+    <!--
+        Przekazanie danych z Pythona do JavaScript.
+
+        Jinja2 zamienia słownik "cennik" na obiekt JSON,
+        dzięki czemu script.js ma dostęp do wszystkich cen.
+    -->
+    <script>
+        const cennikMeblowy = {{ cennik | tojson }};
+    </script>
+
+    <!-- Główny plik JavaScript -->
+    <script src="/static/js/script.js"></script>
+
+</body>
+
+</html>

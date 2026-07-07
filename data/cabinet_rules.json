@@ -1,0 +1,37 @@
+// {
+//   "szafka_dolna_drzwi": {
+//     "domyslna_grubosc_korpusu": 18,
+//     "domyslna_grubosc_frontu": 18,
+//     "domyslny_tyl": "HDF 3 mm",
+//     "blat_liczony_osobno": true,
+//     "cokol_liczony_osobno": true
+//   }
+// }
+
+
+
+// {
+//   "zawiasy": {
+//         "blum_clip_top": {
+//             "nazwa": "Blum Clip Top",
+//             "progi": [
+//                 {
+//                     "max_wysokosc": 900,
+//                     "ilosc": 2
+//                 },
+//                 {
+//                     "max_wysokosc": 1500,
+//                     "ilosc": 3
+//                 },
+//                 {
+//                     "max_wysokosc": 2000,
+//                     "ilosc": 4
+//                 },
+//                                 {
+//                     "max_wysokosc": 2500,
+//                     "ilosc": 5
+//                 }
+//             ]
+//         }
+//     }
+// }
