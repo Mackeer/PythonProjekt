@@ -56,7 +56,9 @@ szafka = SzafkaDolna(
     wysokosc_nozek=100,
     liczba_frontow=2,
     material_korpusu="Kronospan 8685 BS",
-    material_frontu="mdf_lakier",
+    obrzeza_korpusu={"Front": "ABS 1mm"},
+    material_frontu="egger_halifax",
+    obrzeza_frontu={"Front": "ABS 1mm", "Tył": "ABS 1mm", "Prawa": "ABS 1mm", "Lewa": "ABS 1mm"},
     material_plecow="hdf",
     grubosc_korpusu=18,
     grubosc_frontu=18,
@@ -66,4 +68,4 @@ szafka = SzafkaDolna(
 formatki = szafka.stworz_formatki()
 
 for f in formatki:
-    print(f.nazwa, f.dlugosc, "x", f.szerokosc, "ilosc:", f.ilosc, "material:", f.material, "grubosc:", f.grubosc)
+    print(f.nazwa, f.dlugosc, "x", f.szerokosc, "ilosc:", f.ilosc, "material:", f.material, "grubosc:", f.grubosc, "obrzeza:", f.obrzeza)

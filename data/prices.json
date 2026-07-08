@@ -14,5 +14,9 @@
     "fornir": {
         "nazwa": "Płyta Fornirowana dąb",
         "cena_arkusza": 890
+    },
+    "Kronospan 8685 BS": {
+        "nazwa": "Kronospan 8685 BS",
+        "cena_arkusza": 200
     }
 }
