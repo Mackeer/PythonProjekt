@@ -2,21 +2,7 @@
 
 Program do wyceny mebli na wymiar.
 
-## Cel projektu
 
-Nauczyć się:
-- Python
-- FastAPI
-- JavaScript
-- HTML
-- CSS
-- Git
-- GitHub
-
-
----
-
-////////////////////////////////////////////////////////////////////
 
 ## Aktualny stan projektu
 
@@ -87,16 +73,7 @@ Nauczyć się:
 
 
 
-////////////////////////////////////////////////////////////////////
 
-## Czego się nauczyłem
-
-### 2026-07-05
-
-- Jinja2 może generować HTML z danych JSON.
-- JavaScript otrzymuje dane z Pythona przez `tojson`.
-- `addEventListener()` uruchamia funkcję po zmianie danych.
-- Funkcje powinny wykonywać jedną odpowiedzialność.
 
 
 /////////////////////////////////////////////////////////////////////

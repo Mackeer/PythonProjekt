@@ -1,0 +1,32 @@
+{
+    "egger_halifax": {
+        "nazwa": "Egger Dąb Halifax",
+        "cena_arkusza": 340,
+        "jest_uslojenie": true
+    },
+    "laminat": {
+        "nazwa": "Płyta Laminowana standard",
+        "cena_arkusza": 250,
+        "jest_uslojenie": false
+    },
+    "mdf_lakier": {
+        "nazwa": "MDF Lakierowany Mat",
+        "cena_arkusza": 650,
+        "jest_uslojenie": false
+    },
+    "fornir": {
+        "nazwa": "Płyta Fornirowana dąb",
+        "cena_arkusza": 890,
+        "jest_uslojenie": true
+    },
+    "Kronospan 8685 BS": {
+        "nazwa": "Kronospan 8685 BS",
+        "cena_arkusza": 200,
+        "jest_uslojenie": false
+    },
+    "hdf": {
+        "nazwa": "Płyta HDF",
+        "cena_arkusza": 100,
+        "jest_uslojenie": false
+    }
+}
